@@ -98,13 +98,105 @@ JMClient.instance.joinMeeting(
 )
 ```
 
-## Meeting Controls Methods
+## Meeting Controls and Helper Methods
 
 Below All Methods will be called via SDK `JMClient` singleton instance.
+
+### Get Local User
+
+**Summary**
+
+This method returns Local user object in a meeting.
+
+**Declaration**
+```swift
+func getMeetingLocalUser() -> JMMeetingUser 
+```
+
+**Important**
+
+Please call this method only when local user has joined meeting successfully.
+
+### Get Remote Users
+
+**Summary**
+
+This method returns all remote users objects in a meeting.
+
+**Declaration**
+```swift
+func getMeetingRemoteUsers() -> [JMMeetingUser]
+```
+
+**Important**
+
+Please call this method only when local user has joined meeting successfully.
+
+
+### Get All Users
+
+**Summary**
+
+This method returns all users objects in a meeting.
+
+**Declaration**
+```swift
+func getMeetingUsers() -> [JMMeetingUser]
+```
+
+**Important**
+
+Please call this method only when local user has joined meeting successfully.
+
+
+### Subscribe/Unsubscribe Remote User Audio
+
+**Summary**
+
+This method subscribe or unsubscribe a remote User's audio Stream
+
+**Declaration**
+```swift
+func subscribeRemoteUserAudio(uid: String, isSubscribe: Bool)
+```
+
+**Important**
+
+When a remote user joins the meeting, by default you will not be able to hear his audio. You need to subscribe his audio by calling above method with `isSubscribe` value as `true`.
+
+**Parameters**
+| Parameter Name | Type  | Description  |
+| ------- | --- | --- |
+| uid | String | UID of remote user. |
+| isSubscribe | Bool | Wether to Subscribe Remote User's Audio or not. | 
+
+
+### Subscribe/Unsubscribe Remote User Video
+
+**Summary**
+
+This method subscribe or unsubscribe a remote User's Video Stream
+
+**Declaration**
+```swift
+func subscribeRemoteUserVideo(uid: String, isSubscribe: Bool)
+```
+
+**Important**
+
+When a remote user joins the meeting, by default you will not be able to observe his video stream. You need to subscribe his video stream by calling above method with `isSubscribe` value as `true`. This methos is helpful in scenarios when there are lot of users in meeting but you want to display video tiles of only few users. It will reduce app resource utilisation and network bandwidth also.
+
+**Parameters**
+| Parameter Name | Type  | Description  |
+| ------- | --- | --- |
+| uid | String | UID of remote user. |
+| isSubscribe | Bool | Wether to Subscribe Remote User's Video or not. | 
+
 
 ### Mute/Unmute Local Audio
 
 **Summary**
+
 This method mute or unmute local user Audio.
 
 **Declaration**
@@ -113,6 +205,7 @@ func muteLocalAudio(isMute: Bool)
 ```
 
 **Important**
+
 Please not if you are a normal user and host has done hard audio mute, you will not be able to unmute yourself. Please check wether room is hard muted or not before unmuting yourself.
 
 **Parameters**
@@ -128,6 +221,7 @@ JMClient.instance.muteLocalAudio(isMute: true)
 ### Mute/Unmute Local Video
 
 **Summary**
+
 This method mute or unmute local user Video.
 
 **Declaration**
@@ -148,6 +242,7 @@ JMClient.instance.muteLocalVideo(isMute: false)
 ### Switch Camera
 
 **Summary**
+
 Switches between front and rear cameras.
 
 **Declaration**
@@ -163,6 +258,7 @@ JMClient.instance.switchCamera()
 ### Raise Hand
 
 **Summary**
+
 Raise Local user hand in meeting.
 
 **Declaration**
@@ -178,6 +274,7 @@ JMClient.instance.raiseHand()
 ### Lower Hand
 
 **Summary**
+
 Lower Local user hand in meeting.
 
 **Declaration**
@@ -193,9 +290,11 @@ JMClient.instance.lowerHand()
 ### Hard Mute/Unmute User's Audio
 
 **Summary**
+
 This method do hard audio mute of all participants in meeting.
 
 **Important**
+
 This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is hard audio muted, only host and co-host will be able to unmute themselves.
 
 **Declaration**
@@ -216,9 +315,11 @@ JMClient.instance.hardMuteUnmuteParticipantsAudio(isMute: true)
 ### Soft Mute Users Audio
 
 **Summary**
+
 This method do soft audio mute of all participants in meeting.
 
 **Important**
+
 This method should be called only by Host or Co-host. If any normal user try to perform this you will get error. Once a room is soft audio muted, all participants audio will be muted. Users can unmute themselves.
 
 **Declaration**
@@ -234,9 +335,11 @@ JMClient.instance.softMuteParticipantsAudio()
 ### Lowers All Users Hands
 
 **Summary**
+
 This method lowers all raised hands in the meeting.
 
 **Important**
+
 This method should be called only by Host or Co-host. If any normal user try to perform this you will get error.
 
 **Declaration**
@@ -278,6 +381,7 @@ func didUserFailedToJoinMeeting(error: JMMeetingJoinError)
 ### User Joined Meeting Successfully
 
 **Summary**
+
 Triggered when Local User Successfully joined a meeting.
 
 **Declaration**
@@ -297,6 +401,7 @@ func didUserJoinedMeeting(meeting: JMMeeting, user: JMMeetingUser)
 ### Local User Audio Status Update
 
 **Summary**
+
 Triggered when Local User Audio State is changed.
 
 **Declaration**
@@ -306,6 +411,7 @@ func didUserMicStatusChanged(meeting: JMMeeting, user: JMMeetingUser, isMuted: B
 ```
 
 **Discussion**
+
 Update your UI and properties either on the basis of isMuted property or isAudioMuted of user parameter.
 
 **Parameters**
@@ -320,6 +426,7 @@ Update your UI and properties either on the basis of isMuted property or isAudio
 ### Local User Video Status Update
 
 **Summary**
+
 Triggered when Local User Video State is changed.
 
 **Declaration**
@@ -329,6 +436,7 @@ func didUserVideoStatusChanged(meeting: JMMeeting, user: JMMeetingUser, isMuted:
 ```
 
 **Discussion**
+
 Update your UI and properties either on the basis of isMuted property or isVideoMuted of user parameter.
 
 **Parameters**
@@ -343,6 +451,7 @@ Update your UI and properties either on the basis of isMuted property or isVideo
 ### Local User Hand Raise Status Update
 
 **Summary**
+
 Triggered when Local User Hand Raise State is changed.
 
 **Declaration**
@@ -352,6 +461,7 @@ func didUserHandRaiseStatusChanged(meeting: JMMeeting, user: JMMeetingUser, isRa
 ```
 
 **Discussion**
+
 Update your UI and properties either on the basis of isRaised property or isHandRaised of user parameter.
 
 **Parameters**
@@ -366,6 +476,7 @@ Update your UI and properties either on the basis of isRaised property or isHand
 ### Remote User Joined Meeting
 
 **Summary**
+
 Triggered when a remote Users Joined a meeting.
 
 **Declaration**
@@ -375,6 +486,7 @@ func didRemoteUserJoinMeeting(meeting: JMMeeting, user: JMMeetingUser)
 ```
 
 **Discussion**
+
 By default, remote user’s video and audio will be muted for local user. You need to subscibe his audio and video streams by calling `subscribeParticipantAudio` and `subscribeParticipantVideo` methods of `JMClient` instance.
 
 **Parameters**
@@ -388,6 +500,7 @@ By default, remote user’s video and audio will be muted for local user. You ne
 ### Remote User Audio Status Update
 
 **Summary**
+
 Triggered when a remote Users Mic state is updated.
 
 **Declaration**
@@ -397,6 +510,7 @@ func didRemoteUserMicStatusChanged(meeting: JMMeeting, user: JMMeetingUser, isMu
 ```
 
 **Discussion**
+
 This event, will be triggered when either remote user mute/unmute his audio or when local user subscribe or unsubscribe respective remote user audio stream
 
 **Parameters**
@@ -411,6 +525,7 @@ This event, will be triggered when either remote user mute/unmute his audio or w
 ### Remote User Video Status Update
 
 **Summary**
+
 Triggered when a remote Users Video state is updated.
 
 **Declaration**
@@ -420,6 +535,7 @@ func didRemoteUserVideoStatusChanged(meeting: JMMeeting, user: JMMeetingUser, is
 ```
 
 **Discussion**
+
 This event, will be triggered when either remote user mute/unmute his video or when local user subscribe or unsubscribe respective remote user video stream.
 
 **Parameters**
@@ -434,6 +550,7 @@ This event, will be triggered when either remote user mute/unmute his video or w
 ### Remote User Hand Raise Status Update
 
 **Summary**
+
 Triggered when a remote Users Hand Raised State is updated.
 
 **Declaration**
@@ -443,6 +560,7 @@ func didRemoteUserHandRaiseStatusChanged(meeting: JMMeeting, user: JMMeetingUser
 ```
 
 **Discussion**
+
 This event, will be triggered when either remote user lowers his hand or a host/co-host lowered participant hand
 
 **Parameters**
@@ -457,6 +575,7 @@ This event, will be triggered when either remote user lowers his hand or a host/
 ### Remote User Left Meeting
 
 **Summary**
+
 Triggered when a remote Users leaves the meeting.
 
 **Declaration**
@@ -476,6 +595,7 @@ func didRemoteUserLeftMeeting(meeting: JMMeeting, user: JMMeetingUser)
 ### Host Enable Hard Audio Mute
 
 **Summary**
+
 Triggered When a Host/Co-Host Enables Hard Audio Mute
 
 **Declaration**
@@ -485,6 +605,7 @@ func didHostEnableHardAudioMute(meeting: JMMeeting, host: JMMeetingUser?)
 ```
 
 **Discussion**
+
 When a room is hard audio muted, all participants audio will be muted. Only Host or Co-hosts can unmute themselves. If any participants who is not a host or co-host try to unmute himself when hard mute is enabled, Error Delegate method will be triggered.
 
 **Parameters**
@@ -498,6 +619,7 @@ When a room is hard audio muted, all participants audio will be muted. Only Host
 ### Host Disable Hard Audio Mute
 
 **Summary**
+
 Triggered When a Host/Co-Host Disable Hard Audio Mute.
 
 **Declaration**
@@ -507,6 +629,7 @@ func didHostDisabledHardAudioMute(meeting: JMMeeting, host: JMMeetingUser?)
 ```
 
 **Discussion**
+
 Once hard audio mute is disabled, participants can unmute themselves.
 
 **Parameters**
@@ -520,6 +643,7 @@ Once hard audio mute is disabled, participants can unmute themselves.
 ### Host Enable Soft Audio Mute
 
 **Summary**
+
 Triggered When a Host/Co-Host Enable Soft Audio Mute.
 
 **Declaration**
@@ -529,6 +653,7 @@ func didHostEnableSoftAudioMute(meeting: JMMeeting, host: JMMeetingUser?)
 ```
 
 **Discussion**
+
 When a room is soft audio muted, all participants audio will be muted. Participants can unmute themselves.
 
 **Parameters**
@@ -542,6 +667,7 @@ When a room is soft audio muted, all participants audio will be muted. Participa
 ### Host Lowers all Raised Hands
 
 **Summary**
+
 Triggered When a Host/Co-Host lower all raised hands.
 
 **Declaration**
@@ -551,6 +677,7 @@ func didHostLowerAllRaisedHands(meeting: JMMeeting, host: JMMeetingUser?)
 ```
 
 **Discussion**
+
 When this event occurs, all participants hands will be lowered.
 
 **Parameters**
@@ -564,6 +691,7 @@ When this event occurs, all participants hands will be lowered.
 ### Meeting Data Refreshed
 
 **Summary**
+
 Triggered Periodically after 25 Seconds or When App switch state from inactive to active state or When your connection is restored if it was disconnected.
 
 **Declaration**
@@ -573,6 +701,7 @@ func didMeetingDataRefreshed(meeting: JMMeeting)
 ```
 
 **Discussion**
+
 Use this to Refresh your current local meeting data and Update UI.
 
 **Parameters**
@@ -585,6 +714,7 @@ Use this to Refresh your current local meeting data and Update UI.
 ### Local User Leaves Meeting
 
 **Summary**
+
 Triggered when Local User leaves a meeting
 
 **Declaration**
@@ -594,6 +724,7 @@ func didUserLeaveMeeting()
 ```
 
 **Discussion**
+
 Once local user left meeting, no more events will be notified by the SDK to your app. Please call below method to release all resources used by SDK.
 
 ```swift
