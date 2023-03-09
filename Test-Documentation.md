@@ -730,3 +730,221 @@ Once local user left meeting, no more events will be notified by the SDK to your
 ```swift
 JMClient.instance.delegate = nil
 ```
+
+
+## Classes, Structs and Enums
+
+Below is lists of all the definitions of Classes, Structs and the enums for iOS.
+
+### JMJoinMeetingData
+
+**Description** 
+
+Meeting Join Data
+
+**Declaration** 
+```swift
+public struct JMJoinMeetingData {
+    public init(meetingId: String, meetingPin: String, displayName: String)
+}
+```
+**Properties**
+
+| Property Name | Type  | Description  |
+| ------- | --- | --- |
+| meetingId | String | Meeting ID of the meeting user is going to join. |
+| meetingPin | String | Meeting PIN of the meeting user is going to join. |
+| displayName | String | Display Name with which user is going to join the meeting. |
+
+
+### JMUserRole
+
+**Description** 
+
+User Role in meeting.
+
+**Declaration** 
+```swift
+public enum JMUserRole {
+    case host(hostToken: String)
+    case speaker
+    case audience
+}
+```
+
+**Values**
+
+| Value Name  | Description  |
+| ------- | --- |
+| host(hostToken: String) | User role is Host. Please pass token in associated Value. |
+| speaker | User Role is Speaker. User can send his Audio+Video Streams and also can see Remote Users Streams.  |
+| audience | User Role is Audience. User cannot send his Audio+Video Streams. He can only see Remote Users Streams. |
+
+
+### JMJoinMeetingConfig
+
+**Description** 
+
+Meeting Join Configurations like user role, initial audio and video state, etc.
+
+**Declaration** 
+```swift
+public struct JMJoinMeetingConfig {
+    public init(userRole: JioMeetCoreSDK.JMUserRole, isInitialAudioOn: Bool, isInitialVideoOn: Bool)
+}
+```
+
+**Properties**
+
+| Property Name | Type  | Description  |
+| ------- | --- | --- |
+| userRole | JMUserRole | Role of the user in the meeting.|
+| isInitialAudioOn | Bool | Initial Audio State of the user when user joins the meeting. If meeting is hard muted by a host, initial audio state will be muted and this setting will not take place. |
+| isInitialVideoOn | Bool | Initial Video State of the user when user joins the meeting. |
+
+
+### JMMeetingJoinError
+
+**Description** 
+
+Error while joining meeting.
+
+**Declaration** 
+
+```swift
+public enum JMMeetingJoinError {
+    case invalidConfiguration
+    case invalidMeetingDetails
+    case meetingExpired
+    case failedToRegisterUser
+    case failedToJoinCall(errorMessage: String)
+    case other(errorMessage: String)
+}
+```
+
+**Values**
+
+| Value Name  | Description  |
+| ------- | --- |
+| invalidConfiguration | SDK got Error in getting configurations. |
+| invalidMeetingDetails | Providing Meeting ID or Pin is invalid.  |
+| meetingExpired | Meeting has expired. |
+| failedToRegisterUser | SDK Fails to register User for meeting due to some issue. |
+| failedToJoinCall(errorMessage: String) | User fails to join call with some issue. Please check associated value for error message. |
+| other(errorMessage: String) | Some Unknown issues occurred while joining meeting. Please check associated value for error message. |
+
+
+### JMMeeting
+
+**Description** 
+
+Current Meeting Object
+
+**Declaration** 
+```swift
+public struct JMMeeting {
+
+    public let meetingID: String
+
+    public let participants: [JioMeetCoreSDK.JMMeetingUser]
+
+    public let localParticipant: JioMeetCoreSDK.JMMeetingUser
+
+    public let remoteParticipants: [JioMeetCoreSDK.JMMeetingUser]
+
+    public let isHardAudioMute: Bool
+}
+```
+
+**Properties**
+
+| Property | Type  | Description  |
+| ------- | --- | --- |
+| meetingID | String | Meeting ID. |
+| participants | [JMMeetingUser] | All Users in meeting (Local + Remote). |
+| localParticipant | JMMeetingUser | Local User Object. |
+| remoteParticipants | [JMMeetingUser] | Remote Users Objects. |
+| isHardAudioMute | Bool | Is Current Meeting Hard Audio Muted. |
+
+
+### JMMeetingUser
+
+**Description** 
+
+Meeting User Object
+
+**Declaration** 
+```swift
+public class JMMeetingUser {
+
+    public let uid: String
+
+    public var userId: String
+
+    public var displayName: String
+
+    public var isHost: Bool
+
+    public var isCohost: Bool
+
+    public var isSpeaker: Bool
+
+    public var isAudioMuted: Bool
+
+    public var isVideoMuted: Bool
+
+    public var isHandRaised: Bool
+
+    public var isLoudest: Bool
+
+    public var isHardAudioMuted: Bool
+
+    public var isSharingScreen: Bool
+
+    public var videoStreamView: UIView?
+}
+```
+
+**Properties**
+
+| Property | Type  | Description  |
+| ------- | --- | --- |
+| uid | String | User Uid. |
+| userId | String | User's user id. |
+| displayName | String | Display Name of the User. |
+| videoStreamView | UIView? | User's Video Stream View. Add this view to your screen View. For e.g in CollectionView Cell |
+| isHost | Bool | Is User is host in meeting. |
+| isCohost | Bool | Is User is a co-host in meeting. |
+| isSpeaker | Bool | Is User is a speaker or Audience. |
+| isAudioMuted | Bool | Is User's Audio Muted or Not. |
+| isVideoMuted | Bool | Is User's Video Muted or Not. |
+| isHandRaised | Bool | Is User's Hand Raised or Not.. |
+| isLoudest | Bool | Is User's Volume is highest in meeting. |
+| isHardAudioMuted | Bool | Is User's Audio is Hard Muted. |
+| isSharingScreen | Bool | Is User is Sharing Screen. |
+
+
+### JMNetworkQuality
+
+**Description**
+
+Network quality in meeting
+
+**Declaration**
+```swift
+public enum JMNetworkQuality : Int {
+    case goodExperience
+    case lowQuality
+    case audioOnly
+    case detecting
+}
+```
+
+**Values**
+
+| Value Name  | Description  |
+| ------- | --- |
+| goodExperience | Network quality is good and stable. |
+| lowQuality | Network quality is not good. User will get low resolution video streams of remote users.  |
+| audioOnly | Network quality is very bad. User can unsubscribe all remote video streams and only subscibe remote audio streams until network got restored to good.  |
+| detecting | Network quality in unknown |
